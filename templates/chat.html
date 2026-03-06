@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>RAG Chatbot</title>
+</head>
+
+<body>
+
+<h2>RAG AI Chatbot</h2>
+
+<input id="question" placeholder="Ask question">
+
+<button onclick="ask()">Ask</button>
+
+<p id="answer"></p>
+
+<script>
+
+function ask(){
+
+fetch("/chat",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+question:document.getElementById("question").value
+})
+})
+.then(res=>res.json())
+.then(data=>{
+document.getElementById("answer").innerText=data.answer
+})
+
+}
+
+</script>
+
+</body>
+</html>
